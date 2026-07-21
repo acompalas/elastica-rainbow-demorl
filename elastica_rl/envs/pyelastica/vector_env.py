@@ -1,6 +1,6 @@
 # vector_env.py
 
-import functools  # CHANGED: needed for picklable env-construction callables
+import functools 
 import numpy as np
 import torch
 import gymnasium as gym
@@ -82,7 +82,7 @@ def make_envs(args, run_name):
         [eval_factory for _ in range(num_eval_envs)], context="spawn"
     )
 
-    # CHANGED: total_learning_steps computed here from base_kwargs directly
+    # total_learning_steps computed here from base_kwargs directly
     # (same formula PyElasticaEnv.__init__ uses) and attached to each
     # RecordEpisodeStatistics wrapper as a plain attribute. AsyncVectorEnv's
     # actual PyElasticaEnv instances live in separate subprocesses, so they
